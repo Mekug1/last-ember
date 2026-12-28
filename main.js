@@ -17,7 +17,7 @@ function handling(navn, ...a) {
 }
 const start = {
   nyt() {
-    lyd.start(); lyd.saet?.(opt.lyd !== false); W ||= kampVerden(FROE); const S = nyRunde({ navn: opt.navn || 'Warden', seed: FROE, svaer: opt.svaer }, W); M = kampmotor(S, W, 'p0'); v ||= lavView(cv, W, { grafik: opt.grafik || 'auto' });
+    lyd.start(); lyd.saet?.(opt.lyd !== false); W ||= kampVerden(FROE); const S = nyRunde({ navn: opt.navn || 'Warden', seed: FROE, svaer: opt.svaer }, W); M = kampmotor(S, W, 'p0'); try { v ||= lavView(cv, W, { grafik: opt.grafik || 'auto' }); } catch (e) { M = null; throw e; }
     v.nulstil(); v.synk(S); v.st.yaw = S.p.a; v.st.pitch = 0; document.body.classList.add('i-spil'); ui.begynd(M);
   },
   afslut() { M = null; lyd.tavs?.(); document.body.classList.remove('i-spil'); ui.visStart(); },
