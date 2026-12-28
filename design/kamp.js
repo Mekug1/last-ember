@@ -1,0 +1,57 @@
+// SIDSTE GLØD: tal til runden for 6 spillere. Ren data, så det er let at prøve noget andet af.
+// Afstande er i meter, tider i sekunder. Testudgaven kører 12 minutter: tre døgn på 4 minutter.
+import * as D from './indhold.js';
+
+Object.assign(D.TING, { sten: { n: 'Stone', i: 'klump', f: '#8d8f94' } });
+D.REDSKAB.oekse1.n = 'Stone axe';
+
+export const REGEL = {
+  spillere: 6,
+  ring: 105,            // startpladserne ligger i en ring så langt fra midten
+  kant: 185,            // Mulmets kant, indtil det begynder at lukke
+  runde: 720,           // tre døgn à 150 s dag og 90 s nat (D.TID)
+  mulm: { fra: 480, til: 690, mindst: 16, slut: 750, skade: 7, slukker: 9 }, // lukker fra 'fra' til 'til', holder 'mindst' og lukker helt ved 'slut'. slukker: brændsel pr. sekund, når et bål ligger i Mulmet
+  gloed: { start: 100, tab: 1.4, baaret: 1.15 }, // gløden, man starter med, holder cirka 70 s
+  baal: { start: 45, maks: 100, prNiveau: 40, topNiveau: 4, brand: .27, trae: 5, lys: [0, 9, 10.5, 12, 13.5], hel: 3.2 },
+  tyveri: { tid: 2.5, tager: 35, giver: 40, mindst: 6 },
+  doed: { vent: 12, koster: 22 },
+  plads: 45, haand: { dmg: 5, cd: .5, r: 2.2 },
+  ting: { kvist: ['trae', 1], sten: ['sten', 1], skrot: ['skrot', 3], klaede: ['klaede', 2], baer: ['baer', 2], svamp: ['svamp', 1], kul: ['kul', 2], olie: ['olie', 1] }, vokserUd: 150,
+  mad: { baer: 10, svamp: 12, raakoed: 6, koed: 30 }, braendsel: { trae: 5, kul: 14, olie: 30 },
+  skygge: { fart: 10, pust: { cd: 15, r: 11 }, hov: { cd: 11, r: 26 }, krager: { cd: 25, r: 24, tid: 12 } },
+  syn: { dag: 34, nat: 13, lys: 38 }, // hvor langt computerspillerne ser. lys: når målet har lygte, glød eller står ved et bål
+};
+
+// Skade på hegn og andre bygninger pr. slag. En økse er hurtigst.
+export const BRYD = { oekse1: 20, spyd: 9, segl: 11, bue: 0, armbroest: 0 };
+
+// sted: 'haand' kan laves hvor som helst, 'baenk' kræver ens egen værkbænk i nærheden
+const o = (id, n, sted, pris, giv, d) => ({ id, n, sted, pris, giv, d });
+export const LAV = [
+  o('oekse1', 'Stone axe', 'haand', { trae: 3, sten: 2 }, { red: 'oekse1' }, 'Fells trees and breaks fences.'),
+  o('forbinding', 'Bandage', 'haand', { klaede: 2 }, { ting: ['forbinding', 1] }, 'Heals 35.'),
+  o('spyd', 'Ash spear', 'baenk', { trae: 6, sten: 3 }, { red: 'spyd' }, 'Long reach. Five hits kill.'),
+  o('bue', 'Longbow', 'baenk', { trae: 10, klaede: 2 }, { red: 'bue', ting: ['pile', 8] }, 'Comes with 8 arrows.'),
+  o('pile', '8 arrows', 'baenk', { trae: 3, sten: 1 }, { ting: ['pile', 8] }, 'For the longbow.'),
+  o('segl', 'Bog blade', 'baenk', { trae: 4, skrot: 12 }, { red: 'segl' }, 'Fast. Four hits kill.'),
+  o('brynje1', 'Leather coat', 'baenk', { klaede: 6 }, { red: 'brynje1' }, 'Takes 15% off every hit.'),
+  o('armbroest', 'Crossbow', 'baenk', { trae: 12, skrot: 16 }, { red: 'armbroest', ting: ['bolte', 5] }, 'Two hits kill. Slow.'),
+  o('bolte', '5 bolts', 'baenk', { trae: 2, skrot: 2 }, { ting: ['bolte', 5] }, 'For the crossbow.'),
+];
+export const BYGPRIS = {
+  baal: { trae: 5, sten: 3 }, baenk: { trae: 10, sten: 4 },
+  mur: { trae: 5 }, port: { trae: 6, sten: 1 }, pigge: { trae: 5 }, taarn: { trae: 14, skrot: 6 },
+};
+export const BYGHP = { mur: 160, port: 170, pigge: 80, taarn: 140, baenk: 90 };
+export const TAARN = { dmg: 8, cd: 1.6, r: 15 }, PIGGE = 14;
+
+export const NAVNE = ['Asta', 'Birk', 'Runa', 'Storm', 'Liv', 'Ravn', 'Embla', 'Ulf', 'Saga', 'Frode', 'Tyra', 'Skjold'];
+export const UDSEENDE = ['vandrer', 'jaeger', 'smed', 'spejder', 'kok', 'skovhugger'];
+
+// Hvad en computerspiller bygger og laver, i rækkefølge. 'byg' er næste del af basen.
+export const VANER = {
+  bygger: { mod: .35, togt: 330, liste: ['oekse1', 'baenk', 'byg', 'byg', 'byg', 'spyd', 'byg', 'byg', 'byg', 'byg', 'byg', 'bue', 'forbinding', 'brynje1', 'byg', 'byg', 'taarn'] },
+  roever: { mod: .85, togt: 170, liste: ['oekse1', 'baenk', 'spyd', 'forbinding', 'bue', 'brynje1', 'byg', 'byg', 'byg', 'byg', 'segl'] },
+  jaeger: { mod: .6, togt: 240, liste: ['oekse1', 'baenk', 'bue', 'byg', 'byg', 'spyd', 'forbinding', 'pile', 'byg', 'byg', 'byg', 'byg', 'byg', 'byg', 'armbroest'] },
+  forsigtig: { mod: .2, togt: 390, liste: ['oekse1', 'baenk', 'byg', 'byg', 'byg', 'byg', 'spyd', 'forbinding', 'byg', 'byg', 'byg', 'byg', 'forbinding', 'brynje1', 'bue'] },
+};

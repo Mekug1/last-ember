@@ -1,12 +1,15 @@
-# Hold the Ember
+# Last Ember (Sidste glød)
 
-A 3D forest survival game for iPhone and iPad, played in the browser. Keep the campfire alive, gather, build, and wake the four stone wardens. Play alone or with a friend using a five-character code.
+En testudgave af [Hold the Ember](https://github.com/Mekug1/hold-the-ember): seks spillere, seks bål, og den sidste, der er tilbage, vinder.
+Den findes for at prøve reglerne af, før spillet bygges i Unreal Engine.
 
-On iPhone or iPad: open the page in Safari, tap Share, then Add to Home Screen.
+- `design/kamp.js`: alle tal, man kan skrue på: runde, gløder, tyveri, priser, computerspillernes vaner
+- `kamp.js`: reglerne og computerspillerne, uden grafik og uden browser
+- `test/runder.mjs`: spiller runder med seks computerspillere og skriver, hvordan de gik: `node test/runder.mjs 40`
+- `ui/ui-kamp.js`: skærm, knapper og sider. `main.js`: samler det hele
+- `sim.js`, `design/indhold.js`, `grafik/` og `lyd/`: verden, figurer og lyd fra Hold the Ember. Kun `grafik/view.js` og `lyd/lydmotor.js` er rettet, så der kan være flere bål
 
-## Third-party work
-- three.js, MIT (`three/LICENSE`)
-- PeerJS, MIT (`peerjs/LICENSE`)
-- Textures and models: Poly Haven, CC0, ez-tree, MIT, and WebXR Input Profiles (hands), MIT (`grafik/assets/LICENS.md`)
-- Sound recordings, CC0 (`lyd/KILDER.md`)
-- Grenze Gotisch and Alegreya Sans, SIL Open Font License 1.1 (`ui/OFL.txt`)
+Prøv den: `python3 -m http.server` i mappen, og åbn siden i en browser.
+
+## Andres arbejde
+three.js, MIT (`three/LICENSE`). Teksturer, modeller og hænder: `grafik/assets/LICENS.md`. Lyde, CC0: `lyd/KILDER.md`. Skrifter, SIL Open Font License 1.1: `ui/OFL.txt`.

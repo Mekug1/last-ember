@@ -2,39 +2,27 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Hold the Ember</title>
-<meta name="description" content="A 3D forest survival game for iPhone and iPad. Keep the campfire alive, alone or with a friend.">
-<meta name="gv-platform" content="web">
+<title>Last Ember</title>
+<meta name="description" content="A test round of Hold the Ember: six players, six fires, and the last one standing wins.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#1d1722">
-<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff8a34' d='M12 2c4 5 7 8 7 12a7 7 0 0 1-14 0c0-4 3-7 7-12z'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0d1b1d">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Hold the Ember">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="grafik/ikon/ikon-180.png">
-<link rel="apple-touch-icon" sizes="167x167" href="grafik/ikon/ikon-167.png">
-<link rel="apple-touch-icon" sizes="152x152" href="grafik/ikon/ikon-152.png">
-<link rel="icon" type="image/png" href="grafik/ikon/ikon-32.png">
-<!-- iOS giver en app på hjemmeskærmen en flade, der er en statuslinje for lav, når dokumentet er lavere end skærmen (WebKit 301108). Derfor skal dokumentet selv fylde hele skærmen. -->
-<style>
-@media (display-mode:standalone),(display-mode:fullscreen){html:root,html:root>body{height:100vh}html:root{min-height:min(100lvh,calc(100% + env(safe-area-inset-top)))}}
-</style>
 <!-- 3D-biblioteket ligger sammen med spillet, så det ikke hentes udefra -->
 <script type="importmap">{"imports":{"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js":"./three/three.module.min.js"}}</script>
 <style>
-html,body{margin:0;height:100%;overflow:hidden;background:#1d1722;color:#e9dfc8;font:16px/1.4 system-ui,sans-serif;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#0d1b1d;color:#f3ead6;font:16px/1.4 system-ui,sans-serif;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #spil{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;visibility:hidden}
 .i-spil #spil{visibility:visible}
-#ui{position:fixed;inset:0;padding:0}
-#indlaes{position:fixed;inset:0;display:grid;place-content:center;text-align:center;padding:env(safe-area-inset-top) 24px env(safe-area-inset-bottom)}
+#ui{position:fixed;inset:0}
+#indlaes{position:fixed;inset:0;display:grid;place-content:center;text-align:center;padding:24px}
 #indlaes h1{font-size:40px;margin:0 0 8px;font-weight:700}#indlaes p{margin:0}
 </style>
 </head>
 <body>
 <canvas id="spil" aria-label="The 3D game world"></canvas>
 <div id="ui"></div>
-<div id="indlaes"><h1>Hold the Ember</h1><p id="indlaes-tekst">Lighting the fire …</p></div>
+<div id="indlaes"><h1>Last Ember</h1><p id="indlaes-tekst">Lighting the fire …</p></div>
 <script>addEventListener('error',function(e){var t=document.getElementById('indlaes-tekst');if(t)t.textContent='The game could not start. Reload the page. ('+(e.message||'missing file')+')'},true)</script>
 <script type="module" src="./main.js"></script>
 </body>

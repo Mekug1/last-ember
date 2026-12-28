@@ -183,6 +183,7 @@ export function skabLydmotor({ land = () => 'skov', ctx: fast = null } = {}) {
       if (/^(roever|hoevding)$/.test(e.k)) spil('sving', { ...o, v: 1, ton: 1, om: tid - .1 }); else if (hug && hug !== foerst) spil(hug, { ...o, v: 1.2, om: max(.3, tid - .28) });
     }, dyrdoed: e => dyrLyd(e, 'doed', 1), puf: e => spil('puf', e),
     hvin: e => { spil({ gravso: 'gravso_hvin', lindorm: 'orm_hvaes', natravn: 'ravn', noekken: 'plask' }[e.k] || (zone === 'dyb' ? 'gravso_hvin' : 'hest_hvin'), e); duk(.35, 1.6); }, ravn: e => { spil('ravn', e); duk(.35, 2); }, hest: e => { spil('hest', { ...e, v: 1.3 }); duk(.25, 3.2); }, brum: e => { spil('brum', e); duk(.4, 3); }, plask: e => spil('plask', e),
+    hove: e => { duk(.4, 1.2); [0, .15, .31].forEach((o, i) => spil('hest_hov', { x: e.x, z: e.z, om: o + .001, v: 1.2 - i * .1 })); }, krage: e => { for (let i = 0; i < 4; i++) spil('krage', { x: e.x, z: e.z, om: .01 + i * .22, v: 1 }); }, tyveri: () => spil('benfloejte', { v: .6 }),
     horn: () => { duk(.3, 2.5); spil('benfloejte', { pan: -.7, v: .8 }); spil('benfloejte', { pan: .6, v: .6, om: .9 }); spil('benfloejte', { pan: -.1, v: .5, om: 1.7 }); }, nat: () => { duk(.1, 5); spil('nat'); }, daggry: () => { duk(.1, 5); spil('daggry'); }, ild: e => spil('ild', e.x === undefined && S?.p.zone !== 'dyb' ? { x: 0, z: 0 } : e), ildud: () => { spil('ildud', { x: 0, z: 0 }); duk(.2, 4); },
     niveau: () => { duk(.3, 3); spil('niveau'); }, lav: e => spil(e.byg ? 'byg' : 'lav', e.x === undefined ? {} : e), saet: e => spil('byg', e), kiste: e => spil('kiste', e), spis: () => spil('spis'), drik: () => spil('drik'), forbind: () => spil('forbind'), klik: () => spil('lygte'), klap: e => spil('klap', e), hak: e => spil('hak', e), braek: e => spil('braek', e),
     lyn: e => { const d = e.x === undefined ? 60 : sted(e.x, e.z).d; spil('lyn', { ...e, om: min(2.5, d / 60) }); }, meteor: e => spil('meteor', e), gnist: () => { duk(.2, 2.5); spil('gnist'); }, nede: () => { duk(.3, 2); spil('av', { ton: .7 }); spil('hjerte', { om: .5 }); }, oppe: () => spil('opgaande'), doed: () => { band.skift(null); spil('doed'); }, sejr: () => { band.skift(null); spil('sejr'); }, fanfare: () => { duk(.4, 2); spil('fanfare'); }, zone: () => spil('zone'),
@@ -204,9 +205,9 @@ export function skabLydmotor({ land = () => 'skov', ctx: fast = null } = {}) {
     loekke('vind1', 'vind', vind, { pan: -.6, tr: 1.5 }); loekke('vind2', 'vind2', vind * .85, { pan: .6, ton: .92, tr: 1.5 }); loekke('fugle', 'fugle', !nat && roligt && l === 'skov' ? .5 : 0, { pan: -.3, tr: 3 }); loekke('loev', 'loev', l === 'skov' || l === 'sump' ? (nat ? .13 : .26) + (regn || storm ? .2 : 0) : 0, { pan: .2, tr: 1.5 });
     loekke('insekt', 'insekter', nat && roligt && !sne && ro === 1 ? (l === 'skov' ? .3 : l === 'sump' ? .45 : 0) : 0, { pan: -.35, tr: 2 }); loekke('regn1', 'regn', regn ? .6 : 0, { pan: -.5, tr: 1.5 }); loekke('regn2', 'regn2', regn ? .5 : 0, { pan: .5, ton: .95, tr: 1.5 }); loekke('storm', 'snestorm', storm ? .8 : sne && f ? .18 : 0, { tr: 1.5 });
     loekke('sump', 'sump', l === 'sump' ? .7 : 0, { pan: .25, tr: 1.5 }); loekke('aske', 'aske', l === 'aske' ? .75 : 0, { tr: 1.5 }); loekke('uro', 'rumlen', !dyb && p.uro > 25 ? (p.uro - 25) / 75 * .7 : 0, { ton: .7 + (p.uro || 0) / 220, bus: 'effekt', tr: .3 }); loekke('dyb', 'dyb', dyb ? .8 : 0, { tr: 1 }); loekke('march', 'doedemarch', S.haend === 'march' ? .5 : 0, { tr: 3 });
-    const b = sted(0, 0, 7); loekke('baal', 'baal', ild ? b.g * (.55 + .09 * (S.baal.niveau || 1)) : 0, { pan: b.pan * .9, f: b.f, tr: .25 });
+    const b = sted(S.baal.x || 0, S.baal.z || 0, 7); loekke('baal', 'baal', ild ? b.g * (.55 + .09 * (S.baal.niveau || 1)) : 0, { pan: b.pan * .9, f: b.f, tr: .25 });
     if (!nat && !dyb && roligt && hver('fugl', dt, l === 'skov' ? 2.5 : 7, l === 'skov' ? 8 : 18) && l !== 'aske') spil(l === 'frost' ? 'krage' : 'fugl', { ...om(10, 32), v: l === 'frost' ? .5 : 1 });
-    if (nat && !dyb) { if (hver('ugle', dt, 16, 38) && l !== 'aske') spil('ugle', om(18, 45)); if (hver('hyl', dt, 35, 80) && l !== 'aske') spil('ulv_hyl', om(60, 100)); if (hver('gren', dt, 9, 26)) spil(random() < .6 ? 'gren' : 'knirk', om(7, 20)); const ude = hypot(p.x, p.z) > (M?.sikker?.() ?? 12) && ro === 1; if (ude && hver('hvisk', dt, 22, 55)) spil('hvisken', { ...om(3, 6), v: .7 }); if (ude && hver('skrig', dt, 70, 160)) spil('skrig', om(40, 70)); }
+    if (nat && !dyb) { if (hver('ugle', dt, 16, 38) && l !== 'aske') spil('ugle', om(18, 45)); if (hver('hyl', dt, 35, 80) && l !== 'aske') spil('ulv_hyl', om(60, 100)); if (hver('gren', dt, 9, 26)) spil(random() < .6 ? 'gren' : 'knirk', om(7, 20)); const ude = hypot(p.x - (S.baal.x || 0), p.z - (S.baal.z || 0)) > 12 && ro === 1; if (ude && hver('hvisk', dt, 22, 55)) spil('hvisken', { ...om(3, 6), v: .7 }); if (ude && hver('skrig', dt, 70, 160)) spil('skrig', om(40, 70)); }
     if (dyb && hver('dryp', dt, 1.5, 6)) spil('dryp', om(3, 16)); if (l === 'frost' && !nat && hver('knirk', dt, 14, 34)) spil('knirk', om(8, 22)); if (S.haend === 'lygtemaend' && nat && hver('lm', dt, 3, 8)) spil('lygtemaend', om(8, 20));
     if (p.hp > 0 && p.hp < (p.maks || 100) * .3 && !p.nede && hver('hjerte', dt, .85, .95)) spil('hjerte', { v: 1.1 - p.hp / (p.maks || 100) * 2 });
   }
@@ -230,7 +231,7 @@ export function skabLydmotor({ land = () => 'skov', ctx: fast = null } = {}) {
     }
     for (const [id, l] of loekker) if (/^(orm|skael|violin)/.test(id) && !set.has(+id.replace(/\D+/, '')) && l.brugt !== uret) loekke(id, '', 0, { bus: 'skygge', tr: .4 });
     for (const [id, q] of dyr) if (q.brugt < uret - 60) dyr.delete(id);
-    if (max(trussel, vild) > .3) jaget = trussel >= vild; trussel = max(trussel, vild); fare = trussel > fare ? trussel : max(trussel, fare - dt * .09); kvael += (hush - kvael) * min(1, dt * 2.5); const t = nu(); G.daemp.frequency.setTargetAtTime(loft(18000 * .035 ** kvael), t, .15); G.stille.gain.setTargetAtTime(1 - .72 * kvael, t, .15);
+    vild = max(vild, S.trussel || 0); if (max(trussel, vild) > .3) jaget = trussel >= vild; trussel = max(trussel, vild); fare = trussel > fare ? trussel : max(trussel, fare - dt * .09); kvael += (hush - kvael) * min(1, dt * 2.5); const t = nu(); G.daemp.frequency.setTargetAtTime(loft(18000 * .035 ** kvael), t, .15); G.stille.gain.setTargetAtTime(1 - .72 * kvael, t, .15);
   }
   const slagFoer = new Map(), fraBag = new Map();
   /** Hver frame: hug hopper op, når et angreb begynder. Varslet må ikke vente på næste tiendedel. */
@@ -246,7 +247,7 @@ export function skabLydmotor({ land = () => 'skov', ctx: fast = null } = {}) {
   }
   function musikValg() {
     const p = S.p; if (S.slut) return null; const iFare = band.nu() === 'fare' || band.nu() === 'jaget'; if (fare > .55 || iFare && fare > .22) return jaget ? 'jaget' : 'fare'; if (p.zone === 'dyb') return 'dyb'; if (S.togtNu) return 'togt';
-    if (S.nat) { if (S.solhverv || S.finale) return 'solhverv'; return hypot(p.x, p.z) < (M?.sikker?.() ?? 12) + 2 && S.baal.b > 0 ? 'baal' : 'nat'; } const l = land(p.x, p.z); return STYKKER[l] ? l : 'skov';
+    if (S.nat) { if (S.solhverv || S.finale) return 'solhverv'; return hypot(p.x - (S.baal.x || 0), p.z - (S.baal.z || 0)) < 11 && S.baal.b > 0 ? 'baal' : 'nat'; } const l = land(p.x, p.z); return STYKKER[l] ? l : 'skov';
   }
   let ens = null, ensT = 0;
   let fod = 1; const gang = new Map();
