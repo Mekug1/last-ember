@@ -22,6 +22,15 @@ export const REGEL = {
   syn: { dag: 34, nat: 13, lys: 38 }, // hvor langt computerspillerne ser. lys: når målet har lygte, glød eller står ved et bål
 };
 
+// Sværhed. Tallene gælder kun mellem et menneske og computeren; computerspillerne slås altid lige hårdt med hinanden.
+// skade: hvor hårdt de rammer dig. varsel og cd: hvor længe de trækker våbnet tilbage, og hvor længe de venter mellem slag. syn: hvor langt væk de opdager dig.
+// fred: så mange sekunder lader de dig være, medmindre du begynder. omvej: så mange meter længere går de hellere for at stjæle fra en anden. maksPaa: så mange går efter dig på én gang.
+export const SVAERHED = {
+  let: { n: 'Easy', skade: .4, varsel: .75, cd: 1.9, syn: .5, sigt: 2.4, fred: 300, omvej: 150, maksPaa: 1, gloed: .55, brand: .55, koster: 10, samler: 2, trae: 8, dyr: .35, dyrFred: 240, hel: 2, hviler: 1.2, mulm: .6, pause: true },
+  normal: { n: 'Normal', skade: .7, varsel: .5, cd: 1.35, syn: .75, sigt: 1.5, fred: 180, omvej: 50, maksPaa: 2, gloed: .8, brand: .8, koster: 16, samler: 1, trae: 6, dyr: .65, dyrFred: 120, hel: 1.3, hviler: .4, mulm: .8, pause: false },
+  svaer: { n: 'Hard', skade: 1, varsel: .34, cd: 1, syn: 1, sigt: 1, fred: 0, omvej: 0, maksPaa: 9, gloed: 1, brand: 1, koster: 22, samler: 1, trae: 5, dyr: 1, dyrFred: 0, hel: 1, hviler: 0, mulm: 1, pause: false },
+};
+
 // Skade på hegn og andre bygninger pr. slag. En økse er hurtigst.
 export const BRYD = { oekse1: 20, spyd: 9, segl: 11, bue: 0, armbroest: 0 };
 

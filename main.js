@@ -3,10 +3,11 @@ import * as D from './data.js';
 import { kampVerden, nyRunde, kampmotor } from './kamp.js';
 import { lavView } from './grafik/view.js';
 import { lavLyd } from './lyd/lyd.js';
+import { SVAERHED } from './design/kamp.js';
 import { lavKampUI } from './ui/ui-kamp.js';
 
 const FROE = 20261227, cv = document.getElementById('spil'), rod = document.getElementById('ui');
-const hent = () => { try { return JSON.parse(localStorage.getItem('sidstegloed.opt')) || {}; } catch { return {}; } }, opt = { lyd: true, svaer: .7, grafik: 'auto', ...hent() };
+const hent = () => { try { return JSON.parse(localStorage.getItem('sidstegloed.opt')) || {}; } catch { return {}; } }, opt = { lyd: true, grafik: 'auto', ...hent() }; if (!SVAERHED[opt.svaer]) opt.svaer = 'let'; // før stod der et tal
 const gemOpt = () => { try { localStorage.setItem('sidstegloed.opt', JSON.stringify(opt)); } catch { /* privat browsing */ } };
 const lyd = lavLyd(); let W = null, v = null, M = null, sidste = 0;
 
@@ -16,7 +17,7 @@ function handling(navn, ...a) {
 }
 const start = {
   nyt() {
-    lyd.start(); lyd.saet?.(opt.lyd !== false); W ||= kampVerden(FROE); const S = nyRunde({ navn: opt.navn || 'Warden', seed: FROE, svaer: opt.svaer || 1 }, W); M = kampmotor(S, W, 'p0'); v ||= lavView(cv, W, { grafik: opt.grafik || 'auto' });
+    lyd.start(); lyd.saet?.(opt.lyd !== false); W ||= kampVerden(FROE); const S = nyRunde({ navn: opt.navn || 'Warden', seed: FROE, svaer: opt.svaer }, W); M = kampmotor(S, W, 'p0'); v ||= lavView(cv, W, { grafik: opt.grafik || 'auto' });
     v.nulstil(); v.synk(S); v.st.yaw = S.p.a; v.st.pitch = 0; document.body.classList.add('i-spil'); ui.begynd(M);
   },
   afslut() { M = null; lyd.tavs?.(); document.body.classList.remove('i-spil'); ui.visStart(); },
@@ -33,7 +34,7 @@ function lydTilstand(S, p) { // lyden kender ét bål og én trussel: det nærme
 function ramme(t) {
   requestAnimationFrame(ramme); const dt = Math.min(.1, (t - sidste) / 1000 || 0); sidste = t; ui.opdater(); if (!M || !v) { lyd.opdater?.(dt, {}); return; }
   const S = M.S, k = ui.kig(), st = v.st, i = ui.ind; st.yaw -= k.dx * .0052; st.pitch = Math.max(-1.3, Math.min(1.3, st.pitch + k.dy * .0052));
-  const fx = Math.sin(st.yaw), fz = Math.cos(st.yaw), ind = { x: -i.y * fx - i.x * fz, z: -i.y * fz + i.x * fx, loeb: i.loeb, a: st.yaw }, stille = ui.pause || S.slut;
+  const fx = Math.sin(st.yaw), fz = Math.cos(st.yaw), ind = { x: -i.y * fx - i.x * fz, z: -i.y * fz + i.x * fx, loeb: i.loeb, a: st.yaw }, stille = ui.pause || S.slut || ui.laver && M.SV.pause; // på Easy står tiden stille, mens man vælger, hvad man vil lave
   if (!stille) for (let r = dt; r > 0; r -= .05) M.trin(Math.min(r, .05), ind); const e = M.ev.splice(0).filter(e => !e.kun || e.kun === M.mig), p = S.p; for (const x of e) if (x.t === 'zone') st.yaw = p.baal ? Math.atan2(p.x - p.baal.x, p.z - p.baal.z) : st.yaw;
   lydTilstand(S, p); for (const x of e) forsoeg('grafik', () => v.ev(x)); forsoeg('lyd', () => lyd.haendelser?.(e)); ui.haendelser(e); forsoeg('grafik', () => v.tegn(S, M, stille ? 0 : Math.min(dt, .089))); forsoeg('lyd', () => lyd.opdater?.(dt, { S, M, yaw: st.yaw })); forsoeg('skærm', () => ui.tegn(M, dt, { yaw: st.yaw, v }));
 }
