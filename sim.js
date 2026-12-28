@@ -18,13 +18,14 @@ export function land(x, z) {
   if (a >= .7 && a < 2.4) return 'sump';
   return 'skov';
 }
+export const VERDEN = { r: 378 }; // så langt når skoven, før jorden rejser sig i en kant
 export const BORG = { x: -196, z: 8 };
 export const SOEER = [{ x: 38, z: 34, r: 11 }, { x: -58, z: -78, r: 13 }, { x: 40, z: 196, r: 22 }, { x: 118, z: 150, r: 16 }, { x: -2, z: 128, r: 13 }, { x: 30, z: -190, r: 18 }];
 export const DYBPORT = [{ x: 112, z: -92 }, { x: -120, z: 128 }];
 
 // Den faste verden bygges af et frø, så et gemt spil kun skal huske ændringerne.
 export function bygVerden(seed) {
-  const r = rng(seed), W = { seed, traeer: [], klipper: [], kister: [], ting: [], hytter: [], hash: new Map() };
+  const r = rng(seed), W = { seed, traeer: [], klipper: [], kister: [], ting: [], hytter: [], hash: new Map() }, ud = VERDEN.r - 8, tal = ud * ud / 94864; // tal: der er lige så tæt med træer og klipper, uanset hvor stor verden er
   const fri = (x, z, m) => {
     if (hyp(x, z) < 15 + m) return false;
     for (const s of SOEER) if (hyp(x - s.x, z - s.z) < s.r + 1.5 + m) return false;
@@ -33,23 +34,23 @@ export function bygVerden(seed) {
     return hyp(x - BORG.x, z - BORG.z) > 21 + m;
   };
   const sted = (ind, ud, m = 0) => { for (let i = 0; i < 60; i++) { const a = r() * 6.283, q = Math.sqrt(ind * ind + r() * (ud * ud - ind * ind)), x = Math.cos(a) * q, z = Math.sin(a) * q; if (fri(x, z, m)) return { x, z, r: r() }; } return null; };
-  for (let i = 0; i < 26; i++) { const p = sted(26 + i * 9.5, 52 + i * 9.8, 4); if (p) W.hytter.push({ ...p, a: Math.floor(p.r * 4) * Math.PI / 2 + .3, slags: i % 3 }); }
+  for (let i = 0; i < 26 + (VERDEN.r - 316) / 9.8; i++) { const p = sted(26 + i * 9.5, 52 + i * 9.8, 4); if (p) W.hytter.push({ ...p, a: Math.floor(p.r * 4) * Math.PI / 2 + .3, slags: i % 3 }); }
   const kiste = (x, z, t, laast) => W.kister.push({ i: W.kister.length, x, z, t, laast, a: r() * 6.283 });
   W.hytter.forEach((h, i) => { const t = cl(1 + Math.floor(hyp(h.x, h.z) / 85), 1, 4); kiste(h.x, h.z, t, i % 6 === 5); });
-  for (let i = 0; i < 22; i++) { const p = sted(35, 300, 1); if (p) kiste(p.x, p.z, cl(1 + Math.floor(hyp(p.x, p.z) / 90), 1, 4), i % 7 === 6); }
+  for (let i = 0; i < 22 * tal; i++) { const p = sted(35, ud - 8, 1); if (p) kiste(p.x, p.z, cl(1 + Math.floor(hyp(p.x, p.z) / 90), 1, 4), i % 7 === 6); }
   for (const [dx, dz] of [[-6, -6], [6, -6], [0, 8]]) kiste(BORG.x + dx, BORG.z + dz, 5, false);
-  for (let i = 0; i < 1380; i++) {
-    const p = sted(17, i < 260 ? 90 : 308); if (!p) continue;
+  for (let i = 0; i < 1380 * tal; i++) {
+    const p = sted(17, i < 260 ? 90 : ud); if (!p) continue;
     if (W.traeer.some(t => Math.abs(t.x - p.x) < 2.2 && Math.abs(t.z - p.z) < 2.2)) continue;
     const l = land(p.x, p.z), k = l === 'skov' ? (p.r < .62 ? 'fyr' : 'birk') : l === 'frost' ? 'gran' : l === 'aske' ? 'kulsort' : 'pil';
     W.traeer.push({ i: W.traeer.length, x: p.x, z: p.z, k, s: .8 + r() * .55, a: r() * 6.283 });
   }
-  for (let i = 0; i < 130; i++) { const p = sted(20, 306, .5); if (p) W.klipper.push({ x: p.x, z: p.z, s: .6 + r() * 1.7, a: r() * 6.283 }); }
-  for (let i = 0; i < 330; i++) { const p = sted(16, i < 70 ? 72 : 305); if (p) { const n = D.LAND[land(p.x, p.z)].natur; W.ting.push({ i: W.ting.length, x: p.x, z: p.z, k: n[Math.floor(p.r * n.length)] }); } }
+  for (let i = 0; i < 130 * tal; i++) { const p = sted(20, ud - 2, .5); if (p) W.klipper.push({ x: p.x, z: p.z, s: .6 + r() * 1.7, a: r() * 6.283 }); }
+  for (let i = 0; i < 330 * tal; i++) { const p = sted(16, i < 70 ? 72 : ud - 3); if (p) { const n = D.LAND[land(p.x, p.z)].natur; W.ting.push({ i: W.ting.length, x: p.x, z: p.z, k: n[Math.floor(p.r * n.length)] }); } }
   W.hytter.forEach(h => { for (const [dx, dz, k] of [[2.6, 1.8, 'skrot'], [-2.4, 2.2, 'klaede'], [1.6, -2.4, h.slags === 1 ? 'olie' : 'skrot']]) W.ting.push({ i: W.ting.length, x: h.x + dx, z: h.z + dz, k }); });
   for (const [dx, dz] of [[5, 5], [-5, 6]]) W.ting.push({ i: W.ting.length, x: D.VAGTER[0].x + dx, z: D.VAGTER[0].z + dz, k: 'kul' });
   const ind = o => { const k = Math.floor(o.x / 8) + ',' + Math.floor(o.z / 8); (W.hash.get(k) || W.hash.set(k, []).get(k)).push(o); };
-  W.traeer.forEach(t => ind({ x: t.x, z: t.z, r: .45, t: t.i })); W.klipper.forEach(k => { if (k.s > .9) ind({ x: k.x, z: k.z, r: k.s * .8 }); });
+  W.traeer.forEach(t => ind({ x: t.x, z: t.z, r: .45, t: t.i })); W.klipper.forEach((k, i) => { if (k.s > .9) ind({ x: k.x, z: k.z, r: k.s * .8, k: i }); });
   // mure, man ikke kan gå igennem. Følger modellerne hytte0-2 og borg i grafik/bygninger.js
   for (const h of W.hytter) { const c = Math.cos(h.a), n = Math.sin(h.a), mur = (x, z, r) => ind({ x: h.x + x * c + z * n, z: h.z - x * n + z * c, r }); if (h.slags === 0) { for (let i = 0; i < 8; i++) mur(-2.6 + i * .74, -2.6, .35); for (let i = 1; i < 6; i++) mur(-2.6, -2.6 + i * .8, .35); } else if (h.slags === 1) for (const x of [-1, 0, 1]) mur(x, -1.6, .7); else mur(0, -2.6, 2.1); }
   for (let i = 0; i < 64; i++) { const w = i / 32 * Math.PI; if (Math.abs(Math.sin(w)) >= .24 || Math.cos(w) < 0) ind({ x: BORG.x + Math.cos(w) * 19, z: BORG.z + Math.sin(w) * 19, r: 1 }); }

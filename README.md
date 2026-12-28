@@ -8,7 +8,7 @@ Den findes for at prøve reglerne af, før spillet bygges i Unreal Engine. Hele 
 - `test/runder.mjs`: spiller runder med seks computerspillere og skriver, hvordan de gik: `node test/runder.mjs 40`
 - `test/svaer.mjs`: måler sværheden med en klodset testspiller. `test/regler.mjs`: prøver reglerne én for én
 - `ui/ui-kamp.js`: skærm, knapper og sider. `main.js`: samler det hele
-- `sim.js`, `design/indhold.js`, `grafik/` og `lyd/`: verden, figurer og lyd fra Hold the Ember. Kun `grafik/view.js` og `lyd/lydmotor.js` er rettet, så der kan være flere bål
+- `sim.js`, `design/indhold.js`, `grafik/` og `lyd/`: verden, figurer og lyd fra Hold the Ember. Rettet her: flere bål på én gang, en større verden (`VERDEN` i `sim.js`) og klipper, man kan hugge i
 
 Prøv den: `python3 -m http.server` i mappen, og åbn siden i en browser.
 

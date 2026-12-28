@@ -24,6 +24,7 @@ const S = {
   noegle: `<circle cx="7.500" cy="8" r="4.500" ${L}/><path ${L} d="m11 11 9 9M16 16l2.500-2.500M19 19l2-2"/>`,
   ring: `<circle cx="12" cy="15" r="6" fill="none" stroke="#f2c14e" stroke-width="2.600"/><path d="m12 2 4 3.500L12 10 8 5.500z" fill="#5ab8c8"/>`,
   oekse: `<path ${T} d="M6 21 16 6"/><path d="M11 3c4-1 8 1 10 5-2 3-5 4-7 3l-1-3-4-1c-1-2 0-3 2-4z" fill="#d3d8d2"/><path ${M} d="M19.500 6.500c-.5 2-2 3.500-4 4"/>`,
+  hakke: `<path ${T} d="M5 21 15 8"/><path d="M5 5c6-3 13 0 16 10-3-5-6-7-9-8-2-1-4-2-7-2z" fill="#d3d8d2"/>`,
   spyd: `<path ${T} d="M4 21 16 8"/><path d="M14 9c0-3 3-6 7-7-1 4-3 7-6 8z" fill="#d3d8d2"/>`,
   svaerd: `<path d="M20 3 9 12l3 3z" fill="currentColor"/><path d="M20 3 12 15l-1.500-1.500z" fill="#10211f" opacity=".3"/><path ${T} d="m7 11 6 6M8.500 15.500 4 20"/>`,
   segl: `<path d="M8 15C5 7 12 1 21 5c-7-1-11 3-10 9z" fill="#b9c79a"/><path ${T} d="M9.500 14 6 21"/>`,
