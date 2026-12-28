@@ -1,7 +1,7 @@
 # Last Ember (Sidste glød)
 
 En testudgave af [Hold the Ember](https://github.com/Mekug1/hold-the-ember): seks spillere, seks bål, og den sidste, der er tilbage, vinder.
-Den findes for at prøve reglerne af, før spillet bygges i Unreal Engine.
+Den findes for at prøve reglerne af, før spillet bygges i Unreal Engine. Hele planen står i [UNREAL.md](UNREAL.md).
 
 - `design/kamp.js`: alle tal, man kan skrue på: runde, gløder, tyveri, priser, computerspillernes vaner
 - `kamp.js`: reglerne og computerspillerne, uden grafik og uden browser
