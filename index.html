@@ -6,9 +6,20 @@
 <meta name="claude:search" content="Last Ember is a 3D survival round for phone and computer, a test version of Hold the Ember. Six players each start with a dying ember, light a fire, build a base, craft weapons and steal embers from each other. The last one standing wins. You play against five computer players. First person, last man standing, crafting, base building, like a short Rust round.">
 <meta name="description" content="A test round of Hold the Ember: six players, six fires, and the last one standing wins.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff8a34' d='M12 2c4 5 7 8 7 12a7 7 0 0 1-14 0c0-4 3-7 7-12z'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0d1b1d">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Last Ember">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="grafik/ikon/ikon-180.png">
+<link rel="apple-touch-icon" sizes="167x167" href="grafik/ikon/ikon-167.png">
+<link rel="apple-touch-icon" sizes="152x152" href="grafik/ikon/ikon-152.png">
+<link rel="icon" type="image/png" href="grafik/ikon/ikon-32.png">
+<!-- iOS giver en app på hjemmeskærmen en flade, der er en statuslinje for lav, når dokumentet er lavere end skærmen (WebKit 301108). Derfor skal dokumentet selv fylde hele skærmen. -->
+<style>
+@media (display-mode:standalone),(display-mode:fullscreen){html:root,html:root>body{height:100vh}html:root{min-height:min(100lvh,calc(100% + env(safe-area-inset-top)))}}
+</style>
 <!-- 3D-biblioteket ligger sammen med spillet, så det ikke hentes udefra -->
 <script type="importmap">{"imports":{"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js":"./three/three.module.min.js"}}</script>
 <style>
