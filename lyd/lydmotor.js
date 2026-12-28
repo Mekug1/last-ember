@@ -174,7 +174,7 @@ export function skabLydmotor({ land = () => 'skov', ctx: fast = null } = {}) {
     besked: e => spil(e.slem ? 'advarsel' : 'besked', { v: e.slem ? .6 : .5 }), faa: () => spil('faa'), sving: e => { // våbnet afgør lyden. Rammer slaget, holder suset sig bag træfferen
       const mig = e.id === undefined || e.id === S?.p.id, q = mig ? S?.p : S?.spillere?.find(x => x.id === e.id); if (!mig && (!q || q.zone !== S.p.zone)) return; const w = e.oekse || q?.vaaben || '';
       const n = SVING[w] || (/oekse/.test(w) ? 'sving' : 'sving_let'), k = side = -side; spil(opt.has(n) ? n : w === 'gloedesvaerd' ? 'sving_glod' : 'sving', mig ? { v: traf ? .55 : 1, fra: .55 * k, til: -.55 * k } : { x: q.x, z: q.z, v: traf ? .4 : .7 });
-    }, hug: e => spil('hug', e), fald: e => spil('fald', e), ram: e => { spil('ram', e); const m = S?.dyr.find(q => q.id === e.id); if (m && random() < .4) dyrLyd(m, 'hug', .7); },
+    }, hug: e => spil('hug', e), stenhug: e => { spil('ping', { ...e, ton: .62, v: .8 }); spil('hak', { ...e, v: .7 }); }, stenknust: e => spil('braek', { ...e, ton: .7 }), fald: e => spil('fald', e), ram: e => { spil('ram', e); const m = S?.dyr.find(q => q.id === e.id); if (m && random() < .4) dyrLyd(m, 'hug', .7); },
     av: () => { spil('av'); duk(.6, .5); }, ping: e => spil('ping', e), skud: e => spil('skud', e.mig || e.af !== undefined && e.af === S?.p.id ? {} : e),
     bagfra: e => { // et angreb uden for synsfeltet: først stemme og hurtige skridt fra den side, så selve udfaldet
       const m = S?.dyr.find(q => q.id === e.id), d = D[e.k], tid = e.tid || .7, o = { x: e.x, z: e.z, m, r: 26, klar: 2600, bus: 'skygge', varsel: 1, ton: d?.ton || 1 }, hug = VARSEL[e.k] || d?.hug; fraBag.set(e.id, nu() + tid + .3);

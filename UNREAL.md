@@ -60,7 +60,7 @@ Man får intet foræret ud over gløden. Alt laves i denne rækkefølge:
 
 1. Kviste og sten samles med hænderne
 2. Bål
-3. Stenøkse
+3. Stenøkse og hakke. Hakken laver klipper om til sten
 4. Værkbænk
 5. Skur, dør og hegn
 6. Våben og bedre værktøj
@@ -133,15 +133,17 @@ Reglerne prøves af i [Last Ember](https://mekug1.github.io/last-ember/), før n
 
 Reglerne ligger i `kamp.js`, og alle tal ligger i `design/kamp.js`. Begge filer kan gives videre til Claude Code som forbillede.
 
-60 runder med seks computerspillere gav disse tal:
+Kortet er 740 meter på tværs, og der er 250 meter til hver nabo. Man finder de andre ved røgen om dagen og ildskæret om natten. Ved hver startplads står der altid klipper og træer, og hegn og port koster både træ og sten.
+
+20 runder med seks computerspillere gav disse tal:
 
 | Målt | Resultat |
 | --- | --- |
-| Rundens længde | 11 minutter, fra 9 til 12 |
-| Første spiller er ude | efter cirka 6 minutter |
-| Tyverier pr. runde | 8, og halvdelen af gløderne når hjem |
-| Fire spillestile | vinder næsten lige ofte, 13–19 % hver |
-| Spyddet | står for to ud af tre drab og er måske for billigt |
+| Rundens længde | 11 minutter, fra 11 til 12 |
+| Første spiller er ude | efter cirka 8 minutter |
+| Tyverier pr. runde | 6, og halvdelen af gløderne når hjem |
+| Fire spillestile | vinder nogenlunde lige ofte, 13–25 % hver |
+| Spyddet | står for de fleste drab og er måske for billigt |
 
 Det kan kun mennesker svare på:
 

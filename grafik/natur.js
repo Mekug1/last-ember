@@ -1,6 +1,6 @@
 // Landskabet: terræn, træer, klipper, bundplanter og ting, der ligger i skovbunden.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js';
-import { land, SOEER, BORG, DYBPORT } from '../sim.js';
+import { land, SOEER, BORG, DYBPORT, VERDEN } from '../sim.js';
 import * as D from '../data.js';
 import { Form, lager, TID, SNE, LAG, TEX, TAAGE, TAAGEKODE, STOEJ } from './form.js';
 import { modelGeo, harModel } from './assets.js';
@@ -13,9 +13,9 @@ const raa = (x, z) => {
   let y = S(x * .031 + 2) * K(z * .027) * 2.3 + S(x * .083 + z * .05) * .8 + K(z * .11 - x * .04) * .45; const f = (px, pz, r, b) => { const d = hypot(x - px, z - pz); if (d < r + b) y *= gl(r, r + b, d); };
   f(0, 0, 16, 24); f(BORG.x, BORG.z, 21, 14); for (const v of steder) f(v.x, v.z, 7, 10);
   for (const s of SOEER) { f(s.x, s.z, s.r + 2, 11); const d = s.r - hypot(x - s.x, z - s.z); if (d > -1.5) y = min(y, -.05 - max(0, d + .6) * .27); }
-  return max(-3, y) + max(0, hypot(x, z) - 316) * .45;
+  return max(-3, y) + max(0, hypot(x, z) - VERDEN.r) * .45;
 };
-const GR = 2.6, GN = 260, DEL = 26, H = new Float32Array((GN + 1) ** 2); for (let i = 0; i <= GN; i++) for (let j = 0; j <= GN; j++) H[i * (GN + 1) + j] = raa((j - GN / 2) * GR, (i - GN / 2) * GR);
+const GR = 2.6, DEL = 26, GN = Math.ceil((VERDEN.r + 22) * 2 / GR / DEL) * DEL, H = new Float32Array((GN + 1) ** 2); for (let i = 0; i <= GN; i++) for (let j = 0; j <= GN; j++) H[i * (GN + 1) + j] = raa((j - GN / 2) * GR, (i - GN / 2) * GR);
 export function hoejde(x, z) { if (x > 800) return 0; const u = cl(x / GR + GN / 2, 0, GN - .01), v = cl(z / GR + GN / 2, 0, GN - .01), j = floor(u), i = floor(v), a = u - j, b = v - i, n = GN + 1, p = i * n + j; return max(-1.05, a > b ? H[p] + (H[p + 1] - H[p]) * a + (H[p + n + 1] - H[p + 1]) * b : H[p] + (H[p + n] - H[p]) * b + (H[p + n + 1] - H[p + n]) * a); }
 
 // ---------- jord ----------
@@ -59,7 +59,7 @@ export function lavJord() {
       const gi = bi * DEL + i, gj = bj * DEL + j, x = (gj - GN / 2) * GR, z = (gi - GN / 2) * GR, k = i * m + j, o = k * 3; P[o] = x; P[o + 1] = H[gi * n + gj]; P[o + 2] = z;
       const nx = h(gi, gj - 1) - h(gi, gj + 1), nz = h(gi - 1, gj) - h(gi + 1, gj), l = hypot(nx, 2 * GR, nz); N[o] = nx / l; N[o + 1] = 2 * GR / l; N[o + 2] = nz / l;
       for (const [a, b] of [[0, 0], [4, 1], [-4, 2], [1, -4], [-2, 4]]) B[k * 4 + max(0, ['skov', 'frost', 'aske', 'sump'].indexOf(land(x + a + stoej(x, z) * 5, z + b + stoej(z, x) * 5)))] += .2;
-      const s = stiAfst(x, z), r = hypot(x, z); L[o] = r < 325 ? 1 - gl(.6, 3.6, s) : 0; L[o + 1] = 1 - gl(6, 13, r); for (const s of SOEER) L[o + 2] = max(L[o + 2], 1 - gl(-1, 3.6, hypot(x - s.x, z - s.z) - s.r));
+      const s = stiAfst(x, z), r = hypot(x, z); L[o] = r < VERDEN.r + 9 ? 1 - gl(.6, 3.6, s) : 0; L[o + 1] = 1 - gl(6, 13, r); for (const s of SOEER) L[o + 2] = max(L[o + 2], 1 - gl(-1, 3.6, hypot(x - s.x, z - s.z) - s.r));
       if (i < DEL && j < DEL) I.push(k, k + m + 1, k + 1, k, k + m, k + m + 1);
     }
     g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setAttribute('biom', new THREE.BufferAttribute(B, 4)); g.setAttribute('plet', new THREE.BufferAttribute(L, 3)); g.setIndex(I); g.computeBoundingSphere(); const k = new THREE.Mesh(g, mat); k.receiveShadow = true; G.add(k);
