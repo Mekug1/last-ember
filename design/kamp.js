@@ -1,5 +1,5 @@
 // SIDSTE GLØD: tal til runden for 6 spillere. Ren data, så det er let at prøve noget andet af.
-// Afstande er i meter, tider i sekunder. Testudgaven kører 12 minutter: tre døgn på 4 minutter.
+// Afstande er i meter, tider i sekunder. Et døgn varer 4 minutter, og der er ingen sidste dag: runden slutter, når kun én er tilbage.
 import * as D from './indhold.js';
 
 Object.assign(D.TING, { sten: { n: 'Stone', i: 'klump', f: '#8d8f94' } });
@@ -8,9 +8,9 @@ D.REDSKAB.oekse1.n = 'Stone axe'; D.REDSKAB.hakke1 = { n: 'Pickaxe', slags: 'hak
 export const REGEL = {
   spillere: 6,
   ring: 250,            // startpladserne ligger i en ring så langt fra midten. Der er lige så langt til hver nabo
-  kant: 370,            // Mulmets kant, indtil det begynder at lukke
-  runde: 720,           // tre døgn à 150 s dag og 90 s nat (D.TID)
-  mulm: { fra: 480, til: 690, mindst: 16, slut: 750, skade: 7, slukker: 9 }, // lukker fra 'fra' til 'til', holder 'mindst' og lukker helt ved 'slut'. slukker: brændsel pr. sekund, når et bål ligger i Mulmet
+  kant: 370,            // Mulmet ligger om kortet og står stille
+  jagt: { fra: 480, fuld: 960, mod: .5 }, // computerspillerne bliver modigere fra 'fra' til 'fuld' (op til 'mod' oveni) og opsøger de andre, så en runde altid får en vinder
+  mulm: { skade: 7 },   // skade pr. sekund uden for kanten
   gloed: { start: 100, tab: 1.4, baaret: 1.15 }, // gløden, man starter med, holder cirka 70 s
   baal: { start: 45, maks: 100, prNiveau: 40, topNiveau: 4, brand: .27, trae: 5, lys: [0, 9, 10.5, 12, 13.5], hel: 3.2 },
   tyveri: { tid: 2.5, tager: 35, giver: 40, mindst: 6 },
