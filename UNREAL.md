@@ -129,20 +129,22 @@ Vinterhjulet, sagnene og de gamle Skygger bliver i browserudgaven, som stadig er
 
 ### Trin 0: testudgaven i browseren
 
-Reglerne prøves af i [Last Ember](https://mekug1.github.io/last-ember/), før noget bygges i Unreal. Det er dig mod fem computerspillere i en kort runde på cirka 11 minutter: tre døgn på 4 minutter i stedet for 20.
+Reglerne prøves af i [Last Ember](https://mekug1.github.io/last-ember/), før noget bygges i Unreal. Det er dig mod fem computerspillere med døgn på 4 minutter i stedet for 20.
+
+Testudgaven har ingen sidste dag. Man vinder kun ved at være den sidste, der er tilbage, og Mulmet står stille om kortet. Efter 8 minutter begynder computerspillerne at lede efter kamp, så en runde altid får en vinder. Planen ovenfor med 60 minutter og et Mulm, der lukker ind, er ikke ændret endnu.
 
 Reglerne ligger i `kamp.js`, og alle tal ligger i `design/kamp.js`. Begge filer kan gives videre til Claude Code som forbillede.
 
 Kortet er 740 meter på tværs, og der er 250 meter til hver nabo. Man finder de andre ved røgen om dagen og ildskæret om natten. Ved hver startplads står der altid klipper og træer, og hegn og port koster både træ og sten.
 
-20 runder med seks computerspillere gav disse tal:
+32 runder med seks computerspillere gav disse tal:
 
 | Målt | Resultat |
 | --- | --- |
-| Rundens længde | 11 minutter, fra 11 til 12 |
+| Rundens længde | typisk 17 minutter, fra 10 til 50 |
 | Første spiller er ude | efter cirka 8 minutter |
-| Tyverier pr. runde | 6, og halvdelen af gløderne når hjem |
-| Fire spillestile | vinder nogenlunde lige ofte, 13–25 % hver |
+| Tyverier pr. runde | 8 |
+| Fire spillestile | jægeren vinder oftest (28 %), den forsigtige næsten aldrig (3 %) |
 | Spyddet | står for de fleste drab og er måske for billigt |
 
 Det kan kun mennesker svare på:
@@ -177,7 +179,7 @@ Disse ting er ikke afgjort. Forslagene er et udgangspunkt, indtil du vælger nog
 | Hvad koster det at komme tilbage? | 30 sekunders ventetid og noget af bålets brænde |
 | Mister man sine ting, når man dør? | Ja, de ligger på stedet, og andre kan tage dem |
 | Kan et slukket bål tændes igen? | Ja, men kun med en glød, man har stjålet |
-| Hvad hvis flere lever efter 60 minutter? | Mulmet dækker hele kortet, og den, der holder længst, vinder |
+| Hvad hvis flere lever efter 60 minutter? | Mulmet dækker hele kortet, og den, der holder længst, vinder. Testudgaven prøver i stedet uden tidsgrænse |
 | Første- eller tredjeperson? | Førsteperson, som i browserspillet |
 | Kan man spille på hold? | Alle er for sig selv. Hold kan komme senere |
 | Hvordan finder man hinanden over nettet? | En af jer er vært. Løsningen vælges før trin 7 |

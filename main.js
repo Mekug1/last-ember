@@ -21,7 +21,7 @@ const start = {
     v.nulstil(); v.synk(S); v.st.yaw = S.p.a; v.st.pitch = 0; document.body.classList.add('i-spil'); ui.begynd(M);
   },
   afslut() { M = null; lyd.tavs?.(); document.body.classList.remove('i-spil'); ui.visStart(); },
-  spolFrem() { if (!M || !M.S.p.ude) return; for (let i = 0; i < 20000 && !M.S.slut; i++) { M.trin(.05); M.ev.length = 0; } },
+  spolFrem() { if (!M || !M.S.p.ude) return; for (let i = 0; i < 400000 && !M.S.slut; i++) { M.trin(.05); M.ev.length = 0; } },
   grafik: g => v?.grafik?.(g),
 };
 const ui = lavKampUI({ rod, opt, gemOpt, start, handling, lyd, D }); lyd.forbered?.(() => {}); ui.visStart();
